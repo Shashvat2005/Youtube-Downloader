@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T06:36:25.330745+00:00",
+  "generatedAt": "2026-12-21T06:53:38.119759+00:00",
   "title": "Design System: Playlist Downloader",
   "extensions": {
     "colorMeta": {
@@ -537,7 +537,7 @@
       "name": "URL input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Editable source field with a visible label and focus outline.",
+      "description": "Editable source field with a visible label, focus outline, and success or error feedback after metadata verification.",
       "html": "<label class=\"ds-label\" for=\"ds-url\">YouTube URL</label><input id=\"ds-url\" class=\"ds-input\" type=\"url\" placeholder=\"https://www.youtube.com/watch?v=…\"><p class=\"ds-hint\">Paste a video or playlist link.</p>",
       "css": ".ds-input{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;width:100%;min-height:46px;border:1px solid #d5d7d3;background:#fff;border-radius:7px;padding:10px 12px;color:#202221;transition:border-color .15s}.ds-label{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;display:block;font-size:13px;font-weight:620;margin-bottom:8px}.ds-input:hover{border-color:#8d918c}.ds-input:focus,.ds-input:focus-visible{border-color:#454945;outline:2px solid #b9bfba;outline-offset:1px}.ds-input::placeholder{color:#6e726e;opacity:1}.ds-hint{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;font-size:12.5px;color:#666967;margin:6px 0 0}"
     },
@@ -553,7 +553,7 @@
       "name": "Range selector",
       "kind": "custom",
       "refersTo": "range-selector",
-      "description": "Full-media and custom clip options.",
+      "description": "Full-media and custom clip options, with a shared two-handle timeline when the video duration is known.",
       "html": "<div class=\"ds-range\"><label><input type=\"radio\" name=\"ds-range\" checked><span>Entire media</span></label><label><input type=\"radio\" name=\"ds-range\"><span>Custom clip</span></label></div>",
       "css": ".ds-range{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;background:#f0f1ee;border-radius:8px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px}.ds-range label{position:relative;text-align:center;cursor:pointer}.ds-range input{position:absolute;width:1px;height:1px;opacity:0}.ds-range span{display:block;padding:8px 6px;border:1px solid transparent;border-radius:5px;color:#666a64;font-size:13px}.ds-range input:checked+span{background:#fff;border-color:#d7d9d4;color:#202221;font-weight:600}.ds-range input:focus-visible+span{outline:2px solid #515651;outline-offset:3px;}"
     },

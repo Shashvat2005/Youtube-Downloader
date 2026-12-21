@@ -1,5 +1,6 @@
 """Local browser interface for the downloader."""
 import json
+import math
 import mimetypes
 import re
 import threading
@@ -9,8 +10,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import yt_dlp
+from yt_dlp.utils import DownloadError
 
-from download import build_options, parse_timestamp
+from download import base_options, build_options, parse_timestamp
 
 ROOT = Path(__file__).resolve().parent
 UI = ROOT / "ui"
@@ -85,17 +87,62 @@ def run_download(url, options, label):
         STATE["history"] = ([{"title": STATE["title"] or url, "label": label, "phase": phase}] + STATE["history"])[:12]
 
 
-def start_download(payload):
-    url = payload.get("url", "").strip()
+def validate_youtube_url(url):
+    url = url.strip()
     parsed = urlparse(url)
     host = (parsed.hostname or "").lower()
-    if parsed.scheme not in {"http", "https"} or not (host == "youtu.be" or host == "youtube.com" or host.endswith(".youtube.com")):
+    if (parsed.scheme not in {"http", "https"} or parsed.username or parsed.password
+            or parsed.port not in {None, 80, 443}
+            or not (host == "youtu.be" or host == "youtube.com" or host.endswith(".youtube.com"))):
         raise ValueError("Enter a valid YouTube video or playlist URL.")
+    return url
+
+
+def inspect_media(url):
+    """Resolve media metadata without downloading any audio or video."""
+    url = validate_youtube_url(url)
+    options = base_options()
+    options.update({
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+        "noplaylist": True,
+        "extract_flat": "in_playlist",
+        "playlistend": 1,
+        "socket_timeout": 10,
+        "retries": 1,
+        "extractor_retries": 1,
+    })
+    with yt_dlp.YoutubeDL(options) as ydl:
+        info = ydl.extract_info(url, download=False)
+
+    if not info or not info.get("title"):
+        raise DownloadError("No downloadable media was found at this URL.")
+    try:
+        validate_youtube_url(info.get("webpage_url") or url)
+    except ValueError as error:
+        raise DownloadError("The link did not resolve to YouTube media.") from error
+    if info.get("_type") in {"playlist", "multi_video"}:
+        if not any(info.get("entries") or []):
+            raise DownloadError("This playlist contains no available videos.")
+        return {"kind": "playlist", "title": info["title"], "duration": None}
+
+    duration = info.get("duration")
+    if not isinstance(duration, (int, float)) or not math.isfinite(duration) or duration <= 0 or info.get("is_live"):
+        duration = None
+    return {"kind": "video", "title": info["title"], "duration": duration}
+
+
+def start_download(payload):
+    url = validate_youtube_url(payload.get("url", ""))
     format_choice = payload.get("format", "mp4")
     codec = payload.get("codec", "1")
     start = parse_timestamp(payload.get("start", ""))
     end = parse_timestamp(payload.get("end", ""))
     options = build_options(format_choice, codec, start, end)
+    # A watch link with a playlist parameter still identifies a single video.
+    # Match the metadata lookup, while dedicated playlist links remain playlists.
+    options["noplaylist"] = True
     codec_labels = {"1": "H.264", "2": "VP9", "3": "AV1"}
     label = f"MP4 · {codec_labels[codec]}" if format_choice == "mp4" else "MP3 · 192 kbps"
     if start or end is not None:
@@ -120,8 +167,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            # A superseded metadata lookup may have been cancelled by the browser.
+            pass
 
     def do_GET(self):
         path = urlparse(self.path).path
@@ -137,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({"error": "Not found"}, 404)
 
     def do_POST(self):
-        if self.path != "/api/download":
+        if self.path not in {"/api/download", "/api/inspect"}:
             self.reply({"error": "Not found"}, 404)
             return
         origin = self.headers.get("Origin")
@@ -152,10 +203,16 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict) or any(not isinstance(value, str) for value in payload.values()):
                 raise ValueError("Invalid download settings.")
+            if self.path == "/api/inspect":
+                self.reply(inspect_media(payload.get("url", "")))
+                return
             start_download(payload)
             self.reply({"ok": True}, 202)
         except (ValueError, TypeError) as error:
             self.reply({"error": str(error)}, 400)
+        except DownloadError as error:
+            message = ANSI.sub("", str(error)).removeprefix("ERROR: ")
+            self.reply({"error": message}, 422)
 
 
 def serve():

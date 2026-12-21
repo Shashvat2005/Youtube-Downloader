@@ -218,9 +218,9 @@ Main panels use 12px corners. Choices and the primary button use 8px, and editab
 ## Components
 
 - **Primary button.** A full-width charcoal control, at least 48px high, with centered text and a download icon. Hover uses a softer charcoal and pressing translates the button by 1px. Disabled state uses a muted gray fill.
-- **Text input and select.** White fields with a 46px minimum height, subtle border, 7px corners, and 10px by 12px padding. Hover darkens the border and focus applies an additional visible outline.
+- **Text input and select.** White fields with a 46px minimum height, subtle border, 7px corners, and 10px by 12px padding. Hover darkens the border and focus applies an additional visible outline. The URL field uses success fill and a written verification state when metadata resolves. An unsuccessful lookup displays the error state with its reason and an inline retry action.
 - **Format choice.** Side-by-side radio cards with a filled selection marker, 64px minimum height, and 8px corners. The selected choice uses a near-neutral fill and charcoal border.
-- **Range selector.** A two-option segmented control with a quiet gray track and a white selected tab. The custom clip layout reveals paired timestamp fields and a horizontal range graphic.
+- **Range selector.** A two-option segmented control with a quiet gray track and a white selected tab. When video duration is known, the custom clip layout uses two keyboard-accessible handles on a shared track, a charcoal selected span, the selected duration, and synchronized timestamp fields. Manual timestamps remain available for sources without a detected duration.
 - **Transfer group.** A flat activity group with title, status copy, progress bar, and three evenly arranged metrics. Determinate progress animates over 220ms. An indeterminate transfer pulses over 1.4s. Reduced motion disables the animations.
 - **Status badge.** A compact capsule with labeled ready, active, complete, or error states. Success and error states use their semantic colors.
 

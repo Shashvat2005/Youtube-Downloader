@@ -22,7 +22,7 @@ On Windows, activate the environment with `.venv\Scripts\activate` instead.
 python download.py
 ```
 
-A browser opens the local downloader. Paste a YouTube video or playlist link, select MP4 or MP3, choose a video codec when applicable, and optionally enter a start and end time. Timestamps accept seconds, MM:SS, or HH:MM:SS.
+A browser opens the local downloader. Paste a YouTube video or playlist link to verify the source, then select MP4 or MP3 and choose a video codec when applicable. Select **Custom clip** to drag the start and end handles for videos with a detected duration, or enter exact timestamps in seconds, MM:SS, or HH:MM:SS. Playlists and videos without a detectable duration support manual timestamps.
 
 To use the command-line interface:
 

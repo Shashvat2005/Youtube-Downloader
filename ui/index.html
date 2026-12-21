@@ -26,8 +26,19 @@
         <form id="download-form" novalidate>
           <div class="field source-field">
             <label for="url">YouTube URL</label>
-            <input id="url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" required>
-            <p class="hint">Paste a video or playlist link.</p>
+            <input id="url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" aria-describedby="url-status source-detail" required>
+            <div class="source-feedback" id="source-feedback" data-state="empty">
+              <div class="source-feedback-line">
+                <span class="source-indicator" aria-hidden="true"></span>
+                <p class="hint" id="url-status" role="status">Paste a video or playlist link.</p>
+                <button type="button" class="retry-link" id="retry-link" hidden>Retry</button>
+              </div>
+              <p class="hint" id="source-detail" hidden></p>
+              <div class="source-media" id="source-media" hidden>
+                <strong id="source-title"></strong>
+                <span id="source-length" hidden></span>
+              </div>
+            </div>
           </div>
           <fieldset class="format-section">
             <legend>Output format</legend>
@@ -52,16 +63,25 @@
               <label><input name="range" type="radio" value="clip"><span>Custom clip</span></label>
             </div>
             <div id="clip-fields" class="clip-fields" hidden>
-              <div class="clip-timeline" aria-hidden="true"><span></span><i></i><span></span></div>
+              <div class="clip-timeline" id="clip-timeline" hidden>
+                <div class="timeline-summary"><span>Selected duration</span><strong id="clip-length">00:00</strong></div>
+                <div class="timeline-slider" id="timeline-slider">
+                  <div class="timeline-track" aria-hidden="true"><div class="timeline-selection" id="timeline-selection"></div></div>
+                  <input type="range" id="start-slider" min="0" max="1" step="any" value="0" aria-label="Clip start position" aria-describedby="range-hint">
+                  <input type="range" id="end-slider" min="0" max="1" step="any" value="1" aria-label="Clip end position" aria-describedby="range-hint">
+                </div>
+                <div class="timeline-scale" aria-hidden="true"><span>00:00</span><span id="timeline-duration">00:00</span></div>
+              </div>
               <div class="times">
-                <div class="field"><label for="start">Start time</label><input id="start" name="start" placeholder="00:00" inputmode="text" autocomplete="off"></div>
-                <div class="field"><label for="end">End time</label><input id="end" name="end" placeholder="End of video" inputmode="text" autocomplete="off"></div>
+                <div class="field"><label for="start">Start time</label><input id="start" name="start" placeholder="00:00" inputmode="text" autocomplete="off" aria-describedby="range-hint range-error"></div>
+                <div class="field"><label for="end">End time</label><input id="end" name="end" placeholder="End of video" inputmode="text" autocomplete="off" aria-describedby="range-hint range-error"></div>
               </div>
               <p class="hint" id="range-hint">Use seconds, MM:SS, or HH:MM:SS. Blank means the beginning or end.</p>
+              <p class="hint range-error" id="range-error" role="alert" hidden></p>
             </div>
           </fieldset>
           <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="primary" id="download-button" type="submit"><span class="download-icon" aria-hidden="true"></span><span id="button-label">Download video</span></button>
+          <button class="primary" id="download-button" type="submit" disabled><span class="download-icon" aria-hidden="true"></span><span id="button-label">Download video</span></button>
         </form>
       </section>
       <aside class="activity" aria-labelledby="activity-title">

@@ -36,17 +36,21 @@ def read_timestamp(prompt):
             print(error)
 
 
-def build_options(format_choice, codec_choice="1", start=None, end=None):
-    if end is not None and end <= (start or 0):
-        raise ValueError("End time must be after start time.")
-
-    ydl_opts = {
+def base_options():
+    return {
         "retries": 10,
         "fragment_retries": 10,
         "continuedl": True,
         "js_runtimes": {"deno": {}, "node": {}},
         "remote_components": ["ejs:github"],
     }
+
+
+def build_options(format_choice, codec_choice="1", start=None, end=None):
+    if end is not None and end <= (start or 0):
+        raise ValueError("End time must be after start time.")
+
+    ydl_opts = base_options()
     filename_suffix = ""
     video_encoder = None
 
