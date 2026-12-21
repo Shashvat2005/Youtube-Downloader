@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Playlist Downloader</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span></span>Playlist<span class="brand-light">Downloader</span></div>
+      <span class="connection" id="connection"><span class="dot"></span> Local connection</span>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <h1>Download media</h1>
+      <p>Save a YouTube video, playlist, or just the part you need.</p>
+    </div>
+    <div class="workspace">
+      <section class="configuration" aria-labelledby="settings-title">
+        <h2 id="settings-title">Download settings</h2>
+        <form id="download-form" novalidate>
+          <div class="field source-field">
+            <label for="url">YouTube URL</label>
+            <input id="url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" required>
+            <p class="hint">Paste a video or playlist link.</p>
+          </div>
+          <fieldset class="format-section">
+            <legend>Output format</legend>
+            <div class="format-options">
+              <label class="format-option"><input type="radio" name="format" value="mp4" checked><span class="radio-mark"></span><span><strong>Video</strong><small>MP4</small></span></label>
+              <label class="format-option"><input type="radio" name="format" value="mp3"><span class="radio-mark"></span><span><strong>Audio</strong><small>MP3 · 192 kbps</small></span></label>
+            </div>
+          </fieldset>
+          <div id="codec-field" class="field codec-field">
+            <label for="codec">Video codec</label>
+            <select id="codec" name="codec">
+              <option value="1">H.264 — Default</option>
+              <option value="2">VP9</option>
+              <option value="3">AV1</option>
+            </select>
+            <p class="hint" id="codec-hint">Best compatibility with most players and editors.</p>
+          </div>
+          <fieldset class="range-section">
+            <legend>Download range</legend>
+            <div class="range-options">
+              <label><input name="range" type="radio" value="full" checked><span>Entire media</span></label>
+              <label><input name="range" type="radio" value="clip"><span>Custom clip</span></label>
+            </div>
+            <div id="clip-fields" class="clip-fields" hidden>
+              <div class="clip-timeline" aria-hidden="true"><span></span><i></i><span></span></div>
+              <div class="times">
+                <div class="field"><label for="start">Start time</label><input id="start" name="start" placeholder="00:00" inputmode="text" autocomplete="off"></div>
+                <div class="field"><label for="end">End time</label><input id="end" name="end" placeholder="End of video" inputmode="text" autocomplete="off"></div>
+              </div>
+              <p class="hint" id="range-hint">Use seconds, MM:SS, or HH:MM:SS. Blank means the beginning or end.</p>
+            </div>
+          </fieldset>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="primary" id="download-button" type="submit"><span class="download-icon" aria-hidden="true"></span><span id="button-label">Download video</span></button>
+        </form>
+      </section>
+      <aside class="activity" aria-labelledby="activity-title">
+        <div class="activity-heading"><h2 id="activity-title">Download activity</h2><span class="status" id="status"><span class="dot"></span><span id="status-label">Ready</span></span></div>
+        <div class="current-transfer" aria-live="polite">
+          <div class="transfer-top"><div class="transfer-icon" aria-hidden="true"><span class="download-icon"></span></div><div class="transfer-details"><h3 id="transfer-title">No active download</h3><p id="transfer-message">Your download progress will appear here.</p><p id="item" class="item" hidden></p></div></div>
+          <div class="progress-group"><div class="progress-track" id="progress-track" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div><span id="progress-label">—</span></div>
+          <dl class="metrics"><div><dt>Transferred</dt><dd id="transferred">—</dd></div><div><dt>Speed</dt><dd id="speed">—</dd></div><div><dt>Remaining</dt><dd id="eta">—</dd></div></dl>
+        </div>
+        <details class="logs"><summary>Activity log <span id="log-count">0</span></summary><pre id="logs">No activity yet.</pre></details>
+        <section class="history" aria-labelledby="history-title">
+          <h3 id="history-title">Recent downloads</h3>
+          <div id="history-list"><p class="empty">Completed downloads will appear here during this session.</p></div>
+        </section>
+      </aside>
+    </div>
+    <footer class="folder"><span class="folder-icon" aria-hidden="true"></span><div><strong>Save location</strong><p id="folder-path">Loading local folder…</p></div></footer>
+  </main>
+</body>
+</html>

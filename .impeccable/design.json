@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T06:36:25.330745+00:00",
+  "title": "Design System: Playlist Downloader",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Charcoal",
+        "canonical": "#202221",
+        "tonalRamp": [
+          "#262726",
+          "#3e4140",
+          "#595e5c",
+          "#747b78",
+          "#939a96",
+          "#b3b7b5",
+          "#d3d5d4",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "#666967",
+        "tonalRamp": [
+          "#262726",
+          "#3f4040",
+          "#5b5d5b",
+          "#767a77",
+          "#959896",
+          "#b4b6b5",
+          "#d3d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dedfdb",
+        "tonalRamp": [
+          "#272725",
+          "#41433d",
+          "#5e6157",
+          "#7b7f71",
+          "#9a9d90",
+          "#b7b9b1",
+          "#d5d5d2",
+          "#f2f3f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#969696",
+          "#b5b5b5",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f5f5f3",
+        "tonalRamp": [
+          "#282824",
+          "#44443b",
+          "#646454",
+          "#83836d",
+          "#a0a08d",
+          "#bbbbaf",
+          "#d6d6d1",
+          "#f3f3f2"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control border",
+        "canonical": "#d5d7d3",
+        "tonalRamp": [
+          "#262725",
+          "#40423d",
+          "#5c6058",
+          "#787e72",
+          "#969b91",
+          "#b5b8b2",
+          "#d4d5d2",
+          "#f2f2f2"
+        ]
+      },
+      "selected": {
+        "role": "neutral",
+        "displayName": "Selected",
+        "canonical": "#f3f4f1",
+        "tonalRamp": [
+          "#272924",
+          "#42463a",
+          "#5f6651",
+          "#7d8669",
+          "#9ba38a",
+          "#b8bdad",
+          "#d5d7d0",
+          "#f2f3f2"
+        ]
+      },
+      "secondary-track": {
+        "role": "neutral",
+        "displayName": "Secondary track",
+        "canonical": "#f0f1ee",
+        "tonalRamp": [
+          "#272824",
+          "#41453b",
+          "#5f6453",
+          "#7c836c",
+          "#9aa18c",
+          "#b7bbaf",
+          "#d5d7d1",
+          "#f2f3f2"
+        ]
+      },
+      "success-text": {
+        "role": "secondary",
+        "displayName": "Success text",
+        "canonical": "#335a40",
+        "tonalRamp": [
+          "#202c24",
+          "#324e3b",
+          "#447454",
+          "#57996d",
+          "#7ab38d",
+          "#a3c7af",
+          "#cbdcd1",
+          "#f1f3f2"
+        ]
+      },
+      "success-fill": {
+        "role": "secondary",
+        "displayName": "Success fill",
+        "canonical": "#e6f0e9",
+        "tonalRamp": [
+          "#212c24",
+          "#334c3b",
+          "#467253",
+          "#5a966c",
+          "#7cb18c",
+          "#a4c6ae",
+          "#ccdbd1",
+          "#f1f3f2"
+        ]
+      },
+      "error-text": {
+        "role": "secondary",
+        "displayName": "Error text",
+        "canonical": "#8d342e",
+        "tonalRamp": [
+          "#311d1c",
+          "#5a2926",
+          "#88352f",
+          "#b5433b",
+          "#cc6861",
+          "#d79893",
+          "#e3c6c4",
+          "#f5f0f0"
+        ]
+      },
+      "error-fill": {
+        "role": "secondary",
+        "displayName": "Error fill",
+        "canonical": "#f8e4e0",
+        "tonalRamp": [
+          "#341d19",
+          "#602a20",
+          "#933725",
+          "#c4452c",
+          "#d86a54",
+          "#df998b",
+          "#e7c7c0",
+          "#f5f0ef"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "canonical": "#515651",
+        "tonalRamp": [
+          "#262726",
+          "#3e413e",
+          "#595e59",
+          "#747b74",
+          "#939a93",
+          "#b3b7b3",
+          "#d3d5d3",
+          "#f2f2f2"
+        ]
+      },
+      "success-indicator": {
+        "role": "secondary",
+        "displayName": "Success indicator",
+        "canonical": "#52785d",
+        "tonalRamp": [
+          "#1f2a22",
+          "#324939",
+          "#4b6d55",
+          "#6a9175",
+          "#90b299",
+          "#b6cfbc",
+          "#d7e6db",
+          "#eef3ef"
+        ]
+      },
+      "selected-border": {
+        "role": "neutral",
+        "displayName": "Selected control border",
+        "canonical": "#2b2e2b",
+        "tonalRamp": [
+          "#262726",
+          "#414341",
+          "#616461",
+          "#848784",
+          "#a5a9a5",
+          "#c6c8c6",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "radio-border": {
+        "role": "neutral",
+        "displayName": "Radio outline",
+        "canonical": "#a2a6a0",
+        "tonalRamp": [
+          "#262725",
+          "#414340",
+          "#61645f",
+          "#848782",
+          "#a5a9a4",
+          "#c6c8c4",
+          "#e0e2df",
+          "#f1f2f1"
+        ]
+      },
+      "idle-indicator": {
+        "role": "neutral",
+        "displayName": "Idle indicator",
+        "canonical": "#8b908c",
+        "tonalRamp": [
+          "#252726",
+          "#404341",
+          "#606461",
+          "#838884",
+          "#a5a9a5",
+          "#c5c8c6",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "progress-fill": {
+        "role": "neutral",
+        "displayName": "Progress fill",
+        "canonical": "#353a35",
+        "tonalRamp": [
+          "#252725",
+          "#404340",
+          "#606560",
+          "#828882",
+          "#a4a9a4",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "folder-label": {
+        "role": "neutral",
+        "displayName": "Save location label",
+        "canonical": "#484d48",
+        "tonalRamp": [
+          "#252725",
+          "#404340",
+          "#606560",
+          "#828882",
+          "#a4a9a4",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "offline-indicator": {
+        "role": "secondary",
+        "displayName": "Offline indicator",
+        "canonical": "#994b42",
+        "tonalRamp": [
+          "#371f1c",
+          "#62332d",
+          "#924c44",
+          "#be6c61",
+          "#db9288",
+          "#eeb8b0",
+          "#f9d9d4",
+          "#faefed"
+        ]
+      },
+      "hover-border": {
+        "role": "neutral",
+        "displayName": "Hover border",
+        "canonical": "#8d918c",
+        "tonalRamp": [
+          "#262725",
+          "#414340",
+          "#616460",
+          "#838782",
+          "#a5a9a4",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "focus-border": {
+        "role": "neutral",
+        "displayName": "Focused control border",
+        "canonical": "#454945",
+        "tonalRamp": [
+          "#262726",
+          "#414341",
+          "#616461",
+          "#838883",
+          "#a5a9a5",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "focus-outline": {
+        "role": "neutral",
+        "displayName": "Focused control outline",
+        "canonical": "#b9bfba",
+        "tonalRamp": [
+          "#252726",
+          "#404341",
+          "#606561",
+          "#828883",
+          "#a4a9a5",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder text",
+        "canonical": "#6e726e",
+        "tonalRamp": [
+          "#262726",
+          "#414341",
+          "#616461",
+          "#838783",
+          "#a5a9a5",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "active-indicator": {
+        "role": "neutral",
+        "displayName": "Active indicator and clip handle",
+        "canonical": "#303430",
+        "tonalRamp": [
+          "#252725",
+          "#404340",
+          "#606460",
+          "#838883",
+          "#a5a9a5",
+          "#c5c8c5",
+          "#e0e2e0",
+          "#f1f2f1"
+        ]
+      },
+      "clip-track": {
+        "role": "neutral",
+        "displayName": "Clip range track",
+        "canonical": "#9fa39d",
+        "tonalRamp": [
+          "#262725",
+          "#414340",
+          "#61645f",
+          "#848782",
+          "#a5a9a4",
+          "#c6c8c4",
+          "#e0e2df",
+          "#f1f2f1"
+        ]
+      },
+      "form-error-fill": {
+        "role": "secondary",
+        "displayName": "Form error background",
+        "canonical": "#fff1ee",
+        "tonalRamp": [
+          "#292525",
+          "#48403f",
+          "#6b605e",
+          "#8f8380",
+          "#b0a5a2",
+          "#cdc5c3",
+          "#e5e0df",
+          "#f3f1f1"
+        ]
+      },
+      "error-indicator": {
+        "role": "secondary",
+        "displayName": "Error indicator",
+        "canonical": "#a4453b",
+        "tonalRamp": [
+          "#3a1d1a",
+          "#682f28",
+          "#9a463c",
+          "#c76559",
+          "#e48d81",
+          "#f5b5ab",
+          "#fed7d1",
+          "#fceeec"
+        ]
+      },
+      "active-fill": {
+        "role": "neutral",
+        "displayName": "Active status background",
+        "canonical": "#e5e7e2",
+        "tonalRamp": [
+          "#262725",
+          "#424340",
+          "#626460",
+          "#858782",
+          "#a7a8a4",
+          "#c7c8c5",
+          "#e1e1e0",
+          "#f1f2f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Main interface text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Control labels and legends."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Secondary context."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Brand identity."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "Page introduction."
+      },
+      "supporting": {
+        "displayName": "Supporting",
+        "purpose": "Metadata and supporting text."
+      },
+      "status-label": {
+        "displayName": "Status Label",
+        "purpose": "Status and compact history labels."
+      },
+      "metric-label": {
+        "displayName": "Metric Label",
+        "purpose": "Transfer metric labels and log output."
+      },
+      "compact-headline": {
+        "displayName": "Compact Headline",
+        "purpose": "Page heading at the compact breakpoint."
+      },
+      "narrow-connection": {
+        "displayName": "Narrow Connection",
+        "purpose": "Connection label at the narrow breakpoint."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "control-hover",
+        "value": "150ms ease",
+        "purpose": "Field and button hover transitions."
+      },
+      {
+        "name": "button-press",
+        "value": "100ms ease",
+        "purpose": "Press displacement."
+      },
+      {
+        "name": "progress-update",
+        "value": "220ms ease",
+        "purpose": "Determinate progress updates."
+      },
+      {
+        "name": "transfer-pulse",
+        "value": "1.4s infinite ease-in-out",
+        "purpose": "Indeterminate progress, disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "780px"
+      },
+      {
+        "name": "narrow",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Download button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The full-width download action.",
+      "html": "<button class=\"ds-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 17 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M8.5 0v10m-4-4 4 4 4-4M1 10v6h15v-6\"/></svg>Download video</button>",
+      "css": ".ds-primary{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;width:100%;min-height:48px;background:#202221;color:#fff;border:1px solid #202221;border-radius:8px;display:flex;gap:11px;align-items:center;justify-content:center;font-weight:650;cursor:pointer;transition:background .15s,transform .1s}.ds-primary:hover{background:#383c38}.ds-primary:focus-visible{outline:2px solid #515651;outline-offset:3px;}.ds-primary:active{transform:translateY(1px)}.ds-primary:disabled{background:#777b76;border-color:#777b76;cursor:wait}"
+    },
+    {
+      "name": "URL input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Editable source field with a visible label and focus outline.",
+      "html": "<label class=\"ds-label\" for=\"ds-url\">YouTube URL</label><input id=\"ds-url\" class=\"ds-input\" type=\"url\" placeholder=\"https://www.youtube.com/watch?v=…\"><p class=\"ds-hint\">Paste a video or playlist link.</p>",
+      "css": ".ds-input{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;width:100%;min-height:46px;border:1px solid #d5d7d3;background:#fff;border-radius:7px;padding:10px 12px;color:#202221;transition:border-color .15s}.ds-label{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;display:block;font-size:13px;font-weight:620;margin-bottom:8px}.ds-input:hover{border-color:#8d918c}.ds-input:focus,.ds-input:focus-visible{border-color:#454945;outline:2px solid #b9bfba;outline-offset:1px}.ds-input::placeholder{color:#6e726e;opacity:1}.ds-hint{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;font-size:12.5px;color:#666967;margin:6px 0 0}"
+    },
+    {
+      "name": "Format choice",
+      "kind": "custom",
+      "refersTo": "format-choice",
+      "description": "Two mutually exclusive media format cards.",
+      "html": "<div class=\"ds-choices\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-format\" checked><span class=\"ds-marker\"></span><span><strong>Video</strong><small>MP4</small></span></label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-format\"><span class=\"ds-marker\"></span><span><strong>Audio</strong><small>MP3 · 192 kbps</small></span></label></div>",
+      "css": ".ds-choices{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:9px;color:#202221}.ds-choice{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;min-height:64px;border:1px solid #d5d7d3;border-radius:8px;display:flex;gap:11px;align-items:center;padding:11px 13px;position:relative;cursor:pointer}.ds-choice input{position:absolute;width:1px;height:1px;opacity:0}.ds-choice:hover{background:#f7f7f5}.ds-choice:has(input:checked){background:#f3f4f1;border-color:#2b2e2b}.ds-choice:has(input:focus-visible){outline:2px solid #515651;outline-offset:3px;}.ds-marker{display:grid;place-items:center;width:16px;height:16px;border:1px solid #a2a6a0;border-radius:50%;flex-shrink:0}.ds-choice input:checked+.ds-marker{border-color:#202221}.ds-choice input:checked+.ds-marker:after{content:\"\";width:8px;height:8px;border-radius:50%;background:#202221}.ds-choice strong,.ds-choice small{display:block}.ds-choice small{font-size:12px;color:#666967}"
+    },
+    {
+      "name": "Range selector",
+      "kind": "custom",
+      "refersTo": "range-selector",
+      "description": "Full-media and custom clip options.",
+      "html": "<div class=\"ds-range\"><label><input type=\"radio\" name=\"ds-range\" checked><span>Entire media</span></label><label><input type=\"radio\" name=\"ds-range\"><span>Custom clip</span></label></div>",
+      "css": ".ds-range{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;background:#f0f1ee;border-radius:8px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px}.ds-range label{position:relative;text-align:center;cursor:pointer}.ds-range input{position:absolute;width:1px;height:1px;opacity:0}.ds-range span{display:block;padding:8px 6px;border:1px solid transparent;border-radius:5px;color:#666a64;font-size:13px}.ds-range input:checked+span{background:#fff;border-color:#d7d9d4;color:#202221;font-weight:600}.ds-range input:focus-visible+span{outline:2px solid #515651;outline-offset:3px;}"
+    },
+    {
+      "name": "Transfer group",
+      "kind": "custom",
+      "refersTo": "transfer",
+      "description": "Progress and download metrics arranged flat within the activity panel.",
+      "html": "<div class=\"ds-transfer\"><strong>Downloading video</strong><p>Saving media</p><div class=\"ds-progress\"><div class=\"ds-track\"><div class=\"ds-fill\"></div></div><span>64%</span></div><dl class=\"ds-metrics\"><div><dt>Transferred</dt><dd>32 MiB</dd></div><div><dt>Speed</dt><dd>4 MiB/s</dd></div><div><dt>Remaining</dt><dd>5s</dd></div></dl></div>",
+      "css": ".ds-transfer{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;padding:5px 0 6px;background:#fff;color:#202221}.ds-transfer p{color:#666967;font-size:12px;margin:3px 0 0}.ds-progress{display:flex;gap:12px;align-items:center;margin-top:21px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;color:#666a64}.ds-track{flex:1;height:7px;border-radius:4px;overflow:hidden;background:#e8eae6}.ds-fill{width:64%;height:100%;border-radius:4px;background:#353a35;transition:width .22s ease}.ds-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:19px 0 0}.ds-metrics dt{font-size:11px;color:#666967}.ds-metrics dd{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin:3px 0 0}"
+    },
+    {
+      "name": "Status badges",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Written ready, complete, and error states.",
+      "html": "<div class=\"ds-status-group\"><span class=\"ds-status\"><i></i>Ready</span><span class=\"ds-status ds-complete\"><i></i>Complete</span><span class=\"ds-status ds-error\"><i></i>Error</span></div>",
+      "css": ".ds-status-group{display:flex;flex-wrap:wrap;gap:8px}.ds-status{font:14px/1.5 -apple-system,BlinkMacSystemFont,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;background:#f1f2ef;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:20px;color:#666a64;font-size:11.5px;font-weight:600;white-space:nowrap}.ds-status i{width:7px;height:7px;border-radius:50%;background:#8b908c}.ds-complete{background:#e6f0e9;color:#335a40}.ds-complete i{background:#52785d}.ds-error{color:#8d342e;background:#f8e4e0}.ds-error i{background:#a4453b}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Minimal monochrome utility",
+    "overview": "The downloader uses white surfaces, off-white surroundings, and charcoal controls to make everyday media tasks feel orderly and direct. The interface brings configuration and live transfer information into a compact workspace. Fine separators distinguish groups of controls and operational details, while system type provides a familiar, native character.\n\nColor carries operational meaning. The active action and progress indicators use charcoal, green marks successful downloads and local availability, and muted red communicates errors.",
+    "keyCharacteristics": [
+      "Quiet, near-neutral surfaces and dark primary controls.",
+      "Compact, legible system typography.",
+      "Flat panels with hairline dividers.",
+      "Clearly labeled modes and visible transfer feedback."
+    ],
+    "rules": [],
+    "dos": [
+      "Do retain the white, off-white, and charcoal foundation.",
+      "Do use 1px separators and tonal fills for grouping.",
+      "Do make selected and keyboard-focused controls visibly distinct.",
+      "Do include written labels for status and progress."
+    ],
+    "donts": [
+      "Don't add decorative accent colors to the primary flow.",
+      "Don't introduce floating shadows or glossy treatments into the flat workspace.",
+      "Don't rely on color alone to communicate success or failure."
+    ]
+  }
+}

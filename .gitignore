@@ -1,0 +1,43 @@
+# Download folders are named after arbitrary playlists. Keep the repository
+# source-only by allowing only known project files and shared design metadata.
+/*
+!/.gitignore
+!/download.py
+!/web_app.py
+!/requirements.txt
+!/README.md
+!/PRODUCT.md
+!/DESIGN.md
+!/ui/
+/ui/*
+!/ui/index.html
+!/ui/style.css
+!/ui/app.js
+!/.impeccable/
+/.impeccable/*
+!/.impeccable/config.json
+!/.impeccable/design.json
+!/.impeccable/design-full.md
+!/.impeccable/surfaces/
+/.impeccable/surfaces/*
+!/.impeccable/surfaces/downloader.md
+
+# Exclude downloads and intermediate artifacts, even inside allowed directories.
+*.mp4
+*.m4a
+*.mp3
+*.webm
+*.mkv
+*.mov
+*.avi
+*.flac
+*.wav
+*.opus
+*.aac
+*.part
+*.ytdl
+*.py[cod]
+__pycache__/
+.venv/
+.DS_Store
+/downloaded.txt
